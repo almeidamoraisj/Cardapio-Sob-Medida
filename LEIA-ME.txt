@@ -1,0 +1,18 @@
+CARDÁPIO SOB MEDIDA — LANDING PAGE
+
+Abra index.html no navegador, mantendo style.css, script.js e assets juntos.
+Para publicar no GitHub Pages, envie o conteúdo desta pasta para a raiz do repositório.
+
+EDIÇÃO
+index.html: textos, links, seções e projetos.
+style.css: cores no :root, espaçamentos e regras responsivas.
+script.js: número de WhatsApp e mensagem inicial, menu e carrossel.
+assets: imagens WebP recortadas do esboço aprovado e logo SVG redesenhada.
+
+ANTES DE PUBLICAR
+- Configure o número comercial em script.js.
+- Confirme as condições de suporte e entrega.
+- Substitua os três conceitos ilustrativos por projetos reais quando disponíveis.
+- Confira o link da Casa do Açaí BG.
+- A fonte Montserrat usa Google Fonts; sem internet, Arial é a alternativa.
+- O SVG é uma aproximação vetorial da marca aprovada, não a arte original exata.

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cardápios digitais personalizados para valorizar a identidade do seu negócio.">
+  <title>Cardápio Sob Medida | Cardápios digitais personalizados</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Cabeçalho: os links apontam para as seções desta página. -->
+  <header class="cabecalho" id="inicio">
+    <div class="container navegacao">
+      <a class="marca" href="#inicio"><img src="assets/logo.svg" alt="Cardápio Sob Medida" width="260" height="82"></a>
+      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+      <nav id="menu" aria-label="Navegação principal">
+        <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#processo">Como funciona</a><a href="#contato">Contato</a>
+        <a class="botao whatsapp" href="#contato">Fale conosco</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <!-- Apresentação: texto real e imagem ilustrativa independente. -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-texto">
+          <h1>Seu negócio.<br>Sua identidade.<br><em>Seu cardápio.</em></h1>
+          <p>Cardápios digitais personalizados, modernos e estratégicos para valorizar seus produtos e facilitar a experiência de compra dos seus clientes.</p>
+          <a class="botao whatsapp" href="#contato">Quero transformar meu cardápio <span aria-hidden="true">→</span></a>
+          <div class="selos"><span>▣ &nbsp;100% personalizado</span><span>◷ &nbsp;Entrega ágil</span><span>♧ &nbsp;Suporte dedicado</span></div>
+        </div>
+        <img class="hero-imagem" src="assets/hero.webp" alt="Demonstração de cardápio digital de hamburgueria em um celular" width="514" height="489">
+      </div>
+    </section>
+    <!-- Diferenciais: duplique um article para acrescentar um benefício. -->
+    <section class="container beneficios" id="servicos" aria-label="Nossos diferenciais">
+      <article><span class="icone">◇</span><h2>Design exclusivo</h2><p>Um cardápio com a cara do seu negócio.</p></article>
+      <article><span class="icone">▯</span><h2>Experiência premium</h2><p>Navegação simples, rápida e intuitiva.</p></article>
+      <article><span class="icone">↗</span><h2>Foco em vendas</h2><p>Apresentação que valoriza seus produtos.</p></article>
+      <article><span class="icone">⚙</span><h2>Suporte completo</h2><p>Do briefing à publicação, com acompanhamento.</p></article>
+    </section>
+    <!-- Portfólio: exemplos conceituais devem ser substituídos por projetos reais. -->
+    <section class="container portfolio" id="portfolio">
+      <p class="sobretitulo">PORTFÓLIO</p><h2>Conheça alguns projetos</h2>
+      <div class="carrossel-area">
+        <button class="seta anterior" aria-label="Projeto anterior">←</button>
+        <div class="carrossel" tabindex="0" aria-label="Projetos e demonstrações">
+          <a class="projeto" href="https://almeidamoraisj.github.io/casa-do-acai-bg/" target="_blank" rel="noopener"><img src="assets/acai.webp" alt="Casa do Açaí BG" loading="lazy"><span>Ver cardápio real ↗</span></a>
+          <article class="projeto"><img src="assets/burger.webp" alt="Burger House" loading="lazy"><span>Conceito ilustrativo</span></article>
+          <article class="projeto"><img src="assets/caseiro.webp" alt="Sabor Caseiro" loading="lazy"><span>Conceito ilustrativo</span></article>
+          <article class="projeto"><img src="assets/pizza.webp" alt="Pizzaria Napoli" loading="lazy"><span>Conceito ilustrativo</span></article>
+        </div>
+        <button class="seta proximo" aria-label="Próximo projeto">→</button>
+      </div>
+      <div class="indicadores" aria-label="Posição do carrossel"></div>
+    </section>
+    <!-- Etapas do atendimento. -->
+    <section class="processo" id="processo"><div class="container processo-grid">
+      <div><p class="sobretitulo">COMO FUNCIONA</p><h2>Seu cardápio em <em>poucos passos</em></h2></div>
+      <ol><li><span class="icone">▤</span><h3>1. Briefing</h3><p>Entendemos seu negócio e suas necessidades.</p></li><li><span class="icone">▧</span><h3>2. Criação</h3><p>Desenvolvemos um cardápio exclusivo.</p></li><li><span class="icone">↗</span><h3>3. Publicação</h3><p>Seu cardápio no ar, pronto para usar.</p></li><li><span class="icone">♧</span><h3>4. Suporte</h3><p>Acompanhamento e ajustes conforme contratado.</p></li></ol>
+    </div></section>
+    <!-- Contato: configure o número comercial no início de script.js. -->
+    <section class="contato container" id="contato"><img src="assets/notebook.webp" alt="Notebook com a identidade Cardápio Sob Medida" loading="lazy"><div><h2>Pronto para valorizar <em>o seu negócio?</em></h2><p>Vamos criar um cardápio digital personalizado, moderno e com foco em resultados para a sua empresa.</p><a class="botao whatsapp" href="#contato">Fale conosco agora →</a><p id="aviso-contato" role="status" hidden></p></div></section>
+  </main>
+  <footer>© <span id="ano"></span> Cardápio Sob Medida · Seu negócio. Sua identidade. Seu cardápio.</footer>
+</body>
+</html>
