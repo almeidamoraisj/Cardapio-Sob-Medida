@@ -4,7 +4,7 @@
  'use strict';
  const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(?:rua|avenida|av|r)\b/g,'').replace(/[^a-z0-9]/g,'');
  async function showLocal({city,address,selected,onSelect}){
-  const router=await root.CSM_ROTAS.load(),data=router.data;
+  const router=root.CSM_ROTAS,data=await root.CSM_MAPA.dadosVisuais();
   const panel=document.getElementById('deliveryPinPanel'),canvas=document.getElementById('deliveryPinCanvas'),ctx=canvas.getContext('2d');
   panel.hidden=false;
   let center=selected?[selected.latitude,selected.longitude]:city==='Pontal do Araguaia'?[-15.904,-52.257]:city==='Aragarças'?[-15.902,-52.244]:[-15.894,-52.258];

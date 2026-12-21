@@ -2,13 +2,14 @@
    CARDÁPIO SOB MEDIDA — BASE DE MAPA INTERNO
    01. Bairros: correções pontuais, contornos, referências próximas.
    02. Ruas: busca local na rede viária (não depende de geocodificador).
-   03. API: identificar(), bairro(), rota() e dados().
+   03. API: identificar(), bairro(), rota(), dados() e dadosVisuais().
    Nenhuma regra de cobrança, contato ou catálogo pertence a este módulo.
    ========================================================== */
 (function (root) {
   "use strict";
 
   const dadosBairros = root.CSM_BAIRROS_REFERENCIA;
+  const pastaMapa = new URL(".", document.currentScript.src);
   const normalizar = texto => String(texto || "").normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^bairro\s+/, "").replace(/[^a-z0-9]/g, "");
 
@@ -58,22 +59,58 @@
   }
 
   const dados = async () => (await root.CSM_ROTAS.load()).data;
+  // As duas redes são carregadas separadamente; se uma falhar, a outra ainda funciona.
+  // O motor de rotas permanece com a rede original: não alteramos as distâncias da Casa.
+  let redeOeste;
+  function carregarRedeOeste() {
+    if (!redeOeste) {
+      redeOeste = fetch(new URL("ruas-barra-oeste.json?v=20261221", pastaMapa))
+        .then(resposta => {
+          if (!resposta.ok) throw new Error("Rede oeste indisponível.");
+          return resposta.json();
+        }).catch(erro => { redeOeste = null; throw erro; });
+    }
+    return redeOeste;
+  }
+
+  async function redesDeRuas() {
+    const resultados = await Promise.allSettled([dados(), carregarRedeOeste()]);
+    return resultados.filter(resultado => resultado.status === "fulfilled").map(resultado => resultado.value);
+  }
+
+  // Unifica somente a visualização. Os índices dos nós de cada rede são independentes.
+  async function dadosVisuais() {
+    const redes = await redesDeRuas();
+    if (!redes.length) throw new Error("Rede local indisponível.");
+    const mapa = { nodes: [], segments: [], wayNames: {}, reference: [-15.8941042, -52.2581299] };
+    for (const rede of redes) {
+      const deslocamento = mapa.nodes.length;
+      mapa.nodes.push(...rede.nodes);
+      mapa.segments.push(...rede.segments.map(([a, b, ...resto]) => [a + deslocamento, b + deslocamento, ...resto]));
+      Object.assign(mapa.wayNames, rede.wayNames);
+      if (rede.reference) mapa.reference = rede.reference;
+    }
+    return mapa;
+  }
+
   // Rua mais próxima na rede local, apenas quando a distância é pequena.
   // Usamos a projeção do GPS sobre cada segmento, não o ponto inicial da rua.
   async function rua(ponto) {
     if (!pontoValido(ponto)) return null;
-    const rede = await dados();
+    const redes = await redesDeRuas();
     const escalaLat = 111195, escalaLon = escalaLat * Math.cos(ponto.latitude * Math.PI / 180);
     let melhor = null;
-    for (const [a, b, , , via] of rede.segments) {
-      const nome = rede.wayNames[via];
-      if (!nome) continue;
-      const u = rede.nodes[a], v = rede.nodes[b];
-      const x = (u[1] - ponto.longitude) * escalaLon, y = (u[0] - ponto.latitude) * escalaLat;
-      const dx = (v[1] - u[1]) * escalaLon, dy = (v[0] - u[0]) * escalaLat;
-      const t = Math.max(0, Math.min(1, -(x * dx + y * dy) / (dx * dx + dy * dy || 1)));
-      const metros = Math.hypot(x + t * dx, y + t * dy);
-      if (!melhor || metros < melhor.distanciaMetros) melhor = { nome, distanciaMetros: metros, aproximado: true };
+    for (const rede of redes) {
+      for (const [a, b, , , via] of rede.segments) {
+        const nome = rede.wayNames[via];
+        if (!nome) continue;
+        const u = rede.nodes[a], v = rede.nodes[b];
+        const x = (u[1] - ponto.longitude) * escalaLon, y = (u[0] - ponto.latitude) * escalaLat;
+        const dx = (v[1] - u[1]) * escalaLon, dy = (v[0] - u[0]) * escalaLat;
+        const t = Math.max(0, Math.min(1, -(x * dx + y * dy) / (dx * dx + dy * dy || 1)));
+        const metros = Math.hypot(x + t * dx, y + t * dy);
+        if (!melhor || metros < melhor.distanciaMetros) melhor = { nome, distanciaMetros: metros, aproximado: true };
+      }
     }
     return melhor && melhor.distanciaMetros <= 75 ? melhor : null;
   }
@@ -92,5 +129,5 @@
     return (await root.CSM_ROTAS.load()).route(ponto);
   }
 
-  root.CSM_MAPA = { identificar, bairro, rua, rota, dados, dentroDoContorno, referencias: dadosBairros };
+  root.CSM_MAPA = { identificar, bairro, rua, rota, dados, dadosVisuais, dentroDoContorno, referencias: dadosBairros };
 })(window);
